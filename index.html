@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NBA Twitter Wrapped</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EBD3AE;--ink:#14213D;--paint:#B4262B;--line:#FFF8EC;--card:#FFF8EC;--mut:#5b5a63;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10172B;--ink:#F6E7CF;--paint:#F0664B;--line:#2A3558;--card:#1A2442;--mut:#A7AEC6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10172B;--ink:#F6E7CF;--paint:#F0664B;--line:#2A3558;--card:#1A2442;--mut:#A7AEC6;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:28px 20px 48px}
+h1{font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;font-size:clamp(56px,16vw,104px);line-height:.88;margin:0 0 14px;letter-spacing:-.01em}
+h1 span{color:var(--paint)}
+p{line-height:1.5;max-width:60ch}
+.mut{color:var(--mut)}
+textarea{width:100%;height:150px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);padding:12px;font:inherit;resize:vertical}
+button,.btn{font:inherit;font-weight:700;border:2px solid var(--ink);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;cursor:pointer}
+button.alt{background:transparent;color:var(--ink)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--paint);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.panel{background:var(--card);border-radius:14px;padding:18px;margin:18px 0}
+.panel h2{margin:0 0 6px;font-size:20px}
+.card{position:relative;overflow:hidden;background:var(--card);border:2px solid var(--ink);border-radius:18px;aspect-ratio:4/5;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.card::after{content:"";position:absolute;right:-90px;bottom:-90px;width:260px;height:260px;border:3px solid var(--line);border-radius:50%;pointer-events:none}
+.card .t{font-weight:600;font-size:18px;max-width:22ch;position:relative;z-index:1}
+.card .big{font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;font-size:clamp(60px,19vw,120px);line-height:.9;color:var(--paint);overflow-wrap:anywhere;position:relative;z-index:1}
+.card .s{font-size:16px;position:relative;z-index:1;max-width:32ch}
+.card ol{margin:0;padding-left:1.3em;font-size:22px;font-weight:700;position:relative;z-index:1}
+.card ol small{font-weight:500;color:var(--mut)}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:14px;font-size:22px;font-weight:700;position:relative;z-index:1}.card ul small{display:block;font-weight:500;color:var(--mut);font-size:15px}
+.gx{display:block;width:100%;height:auto;max-height:100%;position:relative;z-index:1}.gx text{font-family:Archivo,system-ui,sans-serif;fill:var(--ink)}.gx .m{fill:var(--mut)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);border:1px solid var(--ink)}.dots i.on{background:var(--paint)}
+.q{margin:14px 0}.q b{display:block;margin-bottom:8px}.q label{display:block;padding:8px 10px;border:2px solid var(--ink);border-radius:10px;margin:6px 0;cursor:pointer;background:var(--card)}
+.q input{margin-right:8px}
+.hide{display:none}
+@media (prefers-reduced-motion:no-preference){.card{animation:in .35s ease-out}@keyframes in{from{transform:translateY(10px);opacity:.4}}}
+</style>
+</head>
+<body>
+<main>
+<section id="show" class="hide">
+  <div id="slide"></div>
+  <div class="nav"><button class="alt" id="prev">Back</button><div class="dots" id="dots"></div><button id="next">Next</button></div>
+  <div class="row"><button class="alt" id="play">Auto-play</button></div>
+</section>
+<p class="mut" id="msg" style="text-align:center;padding:24px 16px">Loading your Wrapped…</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function gsvg(g){const X=Math.max(.1,Math.min(.9,+g.x||.5))*100,Y=(1-Math.max(.1,Math.min(.9,+g.y||.5)))*100,ok=/^data:image\/(?:jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(g.img||""),lab=String(g.label||"").slice(0,24),ini=((lab.replace("@","")[0])||"?").toUpperCase();
+ return '<svg class="gx" viewBox="0 0 100 100" role="img" aria-label="Where you land on the fandom graph"><rect x=".5" y=".5" width="99" height="99" rx="3" fill="none" stroke="var(--ink)" stroke-width=".6"/><line x1="50" y1="1" x2="50" y2="99" stroke="var(--line)" stroke-width=".5"/><line x1="1" y1="50" x2="99" y2="50" stroke="var(--line)" stroke-width=".5"/>'
+ +'<text class="m" x="50" y="5.5" text-anchor="middle" font-size="3.1" font-weight="600">Team-oriented</text><text class="m" x="50" y="9" text-anchor="middle" font-size="2.7">Pure basketball enjoyer</text>'
+ +'<text class="m" x="50" y="94" text-anchor="middle" font-size="3.1" font-weight="600">Player stan</text><text class="m" x="50" y="97.5" text-anchor="middle" font-size="2.7">Agenda pusher</text>'
+ +'<text class="m" x="2.5" y="48" font-size="3.1" font-weight="600">Pure hooper</text><text class="m" x="2.5" y="51.6" font-size="2.7">Eye test</text>'
+ +'<text class="m" x="97.5" y="48" text-anchor="end" font-size="3.1" font-weight="600">Analytics</text><text class="m" x="97.5" y="51.6" text-anchor="end" font-size="2.7">Advanced stats</text>'
+ +'<defs><clipPath id="gc"><circle cx="'+X+'" cy="'+Y+'" r="7.5"/></clipPath></defs><circle cx="'+X+'" cy="'+Y+'" r="8.6" fill="var(--paint)"/>'
+ +(ok?'<image href="'+g.img+'" x="'+(X-7.5)+'" y="'+(Y-7.5)+'" width="15" height="15" preserveAspectRatio="xMidYMid slice" clip-path="url(#gc)"/>':'<text x="'+X+'" y="'+(Y+2.6)+'" text-anchor="middle" font-size="8" font-weight="800" style="fill:var(--card)">'+esc(ini)+'</text>')
+ +'<text x="'+X+'" y="'+(Y+13.5)+'" text-anchor="middle" font-size="3.4" font-weight="700">'+esc(lab)+'</text></svg>'}
+let deck=[],i=0;
+function render(){const s=deck[i];
+ $("slide").innerHTML='<div class="card"><div class="t">'+esc(s.t)+'</div>'+(s.list?(s.plain?'<ul>':'<ol>')+s.list.map(x=>'<li>'+esc(x[0])+' <small>'+esc(x[1])+'</small></li>').join('')+(s.plain?'</ul>':'</ol>'):s.graph?gsvg(s.graph):'<div class="big">'+esc(s.big)+'</div>')+'<div class="s">'+esc(s.s||"NBA Twitter Wrapped")+'</div></div>';
+ $("dots").innerHTML=deck.map((_,k)=>'<i class="'+(k===i?'on':'')+'"></i>').join("");
+ $("prev").disabled=i===0;$("next").disabled=i===deck.length-1}
+function start(d){deck=d;i=0;$("msg").classList.add("hide");$("show").classList.remove("hide");render();scrollTo(0,0)}
+$("prev").onclick=()=>{if(i>0){i--;render()}};$("next").onclick=()=>{if(i<deck.length-1){i++;render()}};
+let ap=null;const stopAp=()=>{if(ap){clearInterval(ap);ap=null}$("play").textContent="Auto-play"};
+$("play").onclick=()=>{if(ap){stopAp();return}if(i>=deck.length-1){i=0;render()}$("play").textContent="Pause";ap=setInterval(()=>{if(i<deck.length-1){i++;render()}else stopAp()},5000)};
+["prev","next"].forEach(k=>$(k).addEventListener("click",stopAp));
+{let x0=null,y0=0;const sl=$("slide");sl.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});sl.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){stopAp();$(dx<0?"next":"prev").click()}},{passive:true});
+sl.addEventListener("click",e=>{if(e.target.closest("button,a,input"))return;const r=sl.getBoundingClientRect(),f=(e.clientX-r.left)/r.width;if(f<.25&&i>0){stopAp();i--;render()}else if(f>.75&&i<deck.length-1){stopAp();i++;render()}})}
+addEventListener("keydown",e=>{if($("show").classList.contains("hide"))return;if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+
+(function(){const bad=()=>{$("msg").textContent="Couldn’t find that Wrapped. Check the link."};const ok=d=>Array.isArray(d)&&d.length&&d.length<60&&d.every(s=>s&&typeof s.t==="string");
+const q=new URLSearchParams(location.search).get("r");
+if(q&&/^[\w-]{1,60}$/.test(q)){fetch("results/"+q+".json").then(r=>r.json()).then(d=>{ok(d)?start(d):bad()}).catch(bad);return}
+const m=location.hash.match(/^#w=(.+)$/);if(m){try{const d=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));ok(d)?start(d):bad();return}catch(e){}}
+bad()})();
+</script>
+</body>
+</html>
